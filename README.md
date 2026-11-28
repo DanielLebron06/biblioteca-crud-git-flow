@@ -7,3 +7,7 @@ Desde la carpeta del proyecto, ejecuta `python biblioteca.py --help`. En Windows
 ## Flujo de la práctica
 
 Cada función tiene su propia rama `feature/`. La práctica pide abrir desde esa misma rama un pull request a `dev` para desarrollo, uno a `qa` para pruebas y otro a `main` para la versión de entrega.
+
+## Registrar un libro
+
+`python biblioteca.py crear "La mañosa" "Juan Bosch"` muestra el ID asignado. Usa ese número para consultar, editar o eliminar el registro.
