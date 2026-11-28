@@ -58,6 +58,17 @@ def eliminar(conexion, args):
     print(f"Libro {args.id} eliminado.")
 
 
+def buscar(conexion, args):
+    conexion.create_function("plegar", 1, str.casefold)
+    filas = conexion.execute("""
+        SELECT id, titulo, autor FROM libros
+        WHERE instr(plegar(titulo), ?) > 0 OR instr(plegar(autor), ?) > 0
+        ORDER BY id
+    """, (args.termino.casefold(), args.termino.casefold()))
+    if not mostrar_libros(filas):
+        print("No se encontraron coincidencias.")
+
+
 def crear_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=Path(__file__).with_name("catalogo.sqlite3"),
@@ -78,6 +89,9 @@ def crear_parser():
     borrar = comandos.add_parser("eliminar", help="Eliminar definitivamente el libro indicado.")
     borrar.add_argument("id", type=int)
     borrar.set_defaults(ejecutar=eliminar)
+    busqueda = comandos.add_parser("buscar", help="Buscar texto en el título o el autor.")
+    busqueda.add_argument("termino", type=texto)
+    busqueda.set_defaults(ejecutar=buscar)
     return parser
 
 
