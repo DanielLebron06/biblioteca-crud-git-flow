@@ -11,3 +11,7 @@ Cada función tiene su propia rama `feature/`. La práctica pide abrir desde esa
 ## Registrar un libro
 
 `python biblioteca.py crear "La mañosa" "Juan Bosch"` muestra el ID asignado. Usa ese número para consultar, editar o eliminar el registro.
+
+## Consultar el catálogo
+
+`python biblioteca.py listar` muestra todos los libros por orden de registro. Para ver uno solo, usa su identificador, por ejemplo `python biblioteca.py listar 1`.
