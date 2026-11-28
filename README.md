@@ -1,0 +1,9 @@
+# Catálogo de biblioteca
+
+Aplicación de consola para administrar un catálogo de libros. Guarda los datos en SQLite y utiliza únicamente la biblioteca estándar de Python 3.10 o posterior.
+
+Desde la carpeta del proyecto, ejecuta `python biblioteca.py --help`. En Windows también puedes usar `py`. La base se crea automáticamente junto al programa cuando ejecutas un comando. Para trabajar con otro archivo, indica su ruta antes del comando mediante `--db`.
+
+## Flujo de la práctica
+
+Cada función tiene su propia rama `feature/`. La práctica pide abrir desde esa misma rama un pull request a `dev` para desarrollo, uno a `qa` para pruebas y otro a `main` para la versión de entrega.
