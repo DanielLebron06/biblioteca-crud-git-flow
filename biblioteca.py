@@ -51,6 +51,13 @@ def editar(conexion, args):
     print(f"Libro {args.id} actualizado.")
 
 
+def eliminar(conexion, args):
+    cursor = conexion.execute("DELETE FROM libros WHERE id = ?", (args.id,))
+    if cursor.rowcount == 0:
+        raise ValueError(f"No existe un libro con ID {args.id}.")
+    print(f"Libro {args.id} eliminado.")
+
+
 def crear_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=Path(__file__).with_name("catalogo.sqlite3"),
@@ -68,6 +75,9 @@ def crear_parser():
     modificar.add_argument("--titulo", type=texto)
     modificar.add_argument("--autor", type=texto)
     modificar.set_defaults(ejecutar=editar)
+    borrar = comandos.add_parser("eliminar", help="Eliminar definitivamente el libro indicado.")
+    borrar.add_argument("id", type=int)
+    borrar.set_defaults(ejecutar=eliminar)
     return parser
 
 
