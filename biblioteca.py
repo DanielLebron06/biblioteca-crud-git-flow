@@ -39,6 +39,18 @@ def consultar(conexion, args):
             raise ValueError(f"No existe un libro con ID {args.id}.")
 
 
+def editar(conexion, args):
+    if args.titulo is None and args.autor is None:
+        raise ValueError("Indica --titulo, --autor o ambos.")
+    cursor = conexion.execute("""
+        UPDATE libros SET titulo = COALESCE(?, titulo), autor = COALESCE(?, autor)
+        WHERE id = ?
+    """, (args.titulo, args.autor, args.id))
+    if cursor.rowcount == 0:
+        raise ValueError(f"No existe un libro con ID {args.id}.")
+    print(f"Libro {args.id} actualizado.")
+
+
 def crear_parser():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=Path(__file__).with_name("catalogo.sqlite3"),
@@ -51,6 +63,11 @@ def crear_parser():
     listar = comandos.add_parser("listar", help="Ver el catálogo o consultar un ID.")
     listar.add_argument("id", nargs="?", type=int)
     listar.set_defaults(ejecutar=consultar)
+    modificar = comandos.add_parser("editar", help="Cambiar el título, el autor o ambos.")
+    modificar.add_argument("id", type=int)
+    modificar.add_argument("--titulo", type=texto)
+    modificar.add_argument("--autor", type=texto)
+    modificar.set_defaults(ejecutar=editar)
     return parser
 
 

@@ -15,3 +15,7 @@ Cada función tiene su propia rama `feature/`. La práctica pide abrir desde esa
 ## Consultar el catálogo
 
 `python biblioteca.py listar` muestra todos los libros por orden de registro. Para ver uno solo, usa su identificador, por ejemplo `python biblioteca.py listar 1`.
+
+## Editar un libro
+
+`python biblioteca.py editar 1 --titulo "La Mañosa"` cambia solo el título. La opción `--autor` permite corregir el autor en la misma operación.
