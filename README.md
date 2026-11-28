@@ -19,3 +19,7 @@ Cada función tiene su propia rama `feature/`. La práctica pide abrir desde esa
 ## Editar un libro
 
 `python biblioteca.py editar 1 --titulo "La Mañosa"` cambia solo el título. La opción `--autor` permite corregir el autor en la misma operación.
+
+## Eliminar un libro
+
+Consulta el ID con `listar` y ejecuta `python biblioteca.py eliminar 1` para eliminar ese registro.
