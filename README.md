@@ -23,3 +23,7 @@ Cada función tiene su propia rama `feature/`. La práctica pide abrir desde esa
 ## Eliminar un libro
 
 Consulta el ID con `listar` y ejecuta `python biblioteca.py eliminar 1` para eliminar ese registro.
+
+## Buscar
+
+`python biblioteca.py buscar "bosch"` encuentra coincidencias parciales en el título y en el autor. La búsqueda admite mayúsculas y minúsculas y conserva los acentos.
